@@ -1,31 +1,63 @@
-"""Parameters of Delta Hedging P&L.
-
-Everything a person may want to change without touching the logic lives here, each with a
-comment saying what it does. The Quant Workbench reads these comments to build its
-configuration form, so keep one comment block above every constant.
+"""Parámetros del proyecto 16: la opción que se vende, cómo se cubre, la simulación y el
+ejercicio con datos reales. Todo editable sin tocar la lógica.
 """
 
-# Seed of the random number generator: the same seed gives the same simulation on every run,
-# which is what makes the results reproducible (and defensible).
+# --- La opción vendida ---
+
+# Precio del subyacente al vender la opción (en la simulación; en el ejercicio real se usa
+# el cierre real del día de venta).
+SPOT = 100.0
+
+# Strike como fracción del spot: 1.0 = opción en el dinero (ATM).
+STRIKE_MONEYNESS = 1.0
+
+# Vida de la opción en sesiones de bolsa (21 = un mes de mercado).
+OPTION_DAYS = 21
+
+# Tipo de interés libre de riesgo anualizado, constante (misma cifra que los proyectos 6 y 7).
+RISK_FREE_RATE = 0.045
+
+# --- Volatilidades de la simulación ---
+
+# Volatilidad anual con la que se mueve de verdad el subyacente simulado (0.20 = 20 %).
+REALIZED_VOL = 0.20
+
+# Volatilidad implícita a la que se vende la opción. Por encima de la realizada, el vendedor
+# cobra una prima mayor que el coste de replicarla: esa diferencia es su beneficio esperado.
+IMPLIED_VOL = 0.24
+
+# --- La cobertura ---
+
+# Ajustes de la cobertura por sesión de bolsa (1 = una vez al día). Más ajustes reducen el
+# error de cobertura (como 1/raíz(N)) pero multiplican los costes de transacción.
+REBALANCES_PER_DAY = 1
+
+# Coste de transacción proporcional, en puntos básicos del nominal negociado (5 = 0,05 %).
+TRANSACTION_COST_BP = 5.0
+
+# Número total de ajustes de cobertura a lo largo de la vida de la opción que se comparan
+# en el estudio de convergencia (cada 3 días, diario, 3 al día, 10 al día).
+HEDGE_STEPS_GRID = [7, 21, 63, 210]
+
+# --- Simulación ---
+
+# Semilla del generador aleatorio: la misma semilla reproduce exactamente los resultados.
 SEED = 42
 
-# Price at the start of every simulated path.
-INITIAL_PRICE = 100.0
+# Número de trayectorias simuladas del subyacente.
+N_PATHS = 20000
 
-# Expected annual return of the asset (0.08 = 8 % a year).
-DRIFT = 0.08
-
-# Annual volatility: the standard deviation of yearly returns (0.20 = 20 %).
-VOLATILITY = 0.20
-
-# Number of trading days simulated (252 is one market year).
-N_STEPS = 252
-
-# Number of independent price paths. More paths give a smoother estimate and a slower run.
-N_PATHS = 500
-
-# Trading days in a year, used to turn annual figures into daily ones and back.
+# Sesiones de bolsa en un año, para pasar de días a fracción de año.
 TRADING_DAYS_PER_YEAR = 252
 
-# Annual risk-free rate used by the Sharpe ratio.
-RISK_FREE_RATE = 0.0
+# --- Ejercicio con datos reales ---
+
+# Subyacente del ejercicio real (un ETF del S&P 500 muy líquido).
+TICKER = "SPY"
+
+# Índice de volatilidad implícita usado como aproximación de la volatilidad a la que se
+# vende cada opción (el VIX es la implícita a 30 días naturales del S&P 500).
+VOL_INDEX_TICKER = "^VIX"
+
+# Historia descargada para el ejercicio real.
+HISTORY_PERIOD = "10y"
