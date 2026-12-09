@@ -4,7 +4,8 @@ title = "Delta Hedging P&L"
 category = "Derivatives"
 order = 160
 description = "Sells an option and delta-hedges it by simulation and on real SPY prices, measuring the hedging error, its 1/sqrt(N) decay and the P&L from implied versus realized volatility."
-tags = ["monte-carlo"]
+tags = ["monte-carlo", "options", "cross-project"]
+depends_on = ["options-pricing-implied-volatility-surface"]
 
 [outputs]
 dashboard = "outputs/dashboard.html"
@@ -15,16 +16,26 @@ symbols = []
 
 # What the run prints, so the workbench can chart it over time (see `qw doctor`, History tab).
 [[metrics]]
-name = "expected_price"
-pattern = 'Expected final price:\s*(-?[\d.]+)'
+name = "convergence_slope"
+pattern = 'Convergence slope \(log std vs log rebalances\):\s*(-?[\d.]+)'
 kind = "float"
 
 [[metrics]]
-name = "sharpe"
-pattern = 'Sharpe ratio \(median path\):\s*(-?[\d.]+)'
+name = "premium_trade_pnl"
+pattern = 'Mean P&L selling at \d+%, hedging at \d+%:\s*(-?[\d.]+)'
 kind = "float"
 
 [[metrics]]
-name = "max_drawdown"
-pattern = 'Maximum drawdown \(median path\):\s*(-?[\d.]+)%'
+name = "real_mean_pnl_pct"
+pattern = 'mean P&L\s*(-?[\d.]+)% of spot per month'
+kind = "float"
+
+[[metrics]]
+name = "real_win_rate"
+pattern = 'Months with a profit:\s*([\d.]+)%'
 kind = "percent"
+
+[[metrics]]
+name = "real_vol_premium"
+pattern = 'Mean volatility premium \(implied - realized\):\s*(-?[\d.]+) vol points'
+kind = "float"
