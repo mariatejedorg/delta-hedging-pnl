@@ -1,0 +1,18 @@
+{
+  "convergence_slope": -0.4879515011749091,
+  "hedging_error_std": {
+    "7": 0.730203102391873,
+    "21": 0.4293838999420753,
+    "63": 0.25057345721646734,
+    "210": 0.1390209931299628
+  },
+  "premium_trade_mean_pnl": 0.4595888438271767,
+  "premium_trade_theory": 0.46047999956275115,
+  "real_n_months": 119,
+  "real_mean_pnl_pct": 0.3024672070268243,
+  "real_total_pnl_pct": 35.99359763619209,
+  "real_win_rate": 0.8151260504201681,
+  "real_mean_vol_premium": 0.03517590871178025,
+  "real_worst_month_pct": -2.3846218040779994,
+  "real_variance_premium_correlation": 0.5601909946415189
+}
